@@ -1,0 +1,17 @@
+{
+  "name": "page-analyzer",
+  "version": "1.0.0",
+  "description": "Simple Page Analyzer for Road Genius Web Developer Application",
+  "main": "analyzer.js",
+  "scripts": {
+    "start": "node analyzer.js",
+    "serve": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0"
+  }
+}
