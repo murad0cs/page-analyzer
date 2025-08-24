@@ -128,9 +128,9 @@ page-analyzer/
 ├── public/
 │   └── index.html           # Web interface
 ├── analyzer.js              # CLI entry point
-├── server.js               # Web server
-├── sample.html             # Test file
-└── README.md               # This file
+├── server.js               
+├── sample.html             # Test file location
+└── README.md               
 ```
 
 ## Technical Stack
