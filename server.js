@@ -1,8 +1,7 @@
 
 const express = require('express');
-const PageAnalyzer = require('./analyzer');
+const PageAnalyzer = require('./src/PageAnalyzer');
 const path = require('path');
-const fs = require('fs').promises;
 
 const app = express();
 const PORT = process.env.PORT || 3001;

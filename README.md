@@ -1,25 +1,62 @@
 # Page Analyzer
 
-A Node.js application that analyzes HTML pages to count and categorize links. This tool can process both local HTML files and live websites to extract link statistics and identify the most common link texts.
+A modular Node.js application that analyzes HTML pages to count and categorize links. This tool can process both local HTML files and live websites to extract link statistics and identify the most common link texts.
 
-## How to Run
+## Installation
 
-1. Install dependencies:
+**Requirements:**
+- Node.js 20.10.0 or higher
+- npm
+
+1. Clone the project:
+```bash
+git clone https://github.com/murad0cs/page-analyzer.git
+cd page-analyzer
+```
+
+2. Install dependencies:
 ```bash
 npm install
 ```
 
-2. Run the analyzer:
+## How to Run
+
+### Command Line Interface
+
 ```bash
-# Analyze sample.html
+# Analyze default sample.html file
 node analyzer.js
 
-# Analyze live URL
-node analyzer.js https://roadgenius.com/campers/australia/
+# Analyze a specific HTML file
+node analyzer.js path/to/your/file.html
 
-# Run web interface
-npm run serve
-# Then open http://localhost:3001
+# Analyze any live website
+node analyzer.js https://example.com
+
+# Get JSON output only
+node analyzer.js sample.html json
+```
+
+### Web Interface
+
+1. Start the server:
+```bash
+node server.js
+```
+
+2. Open your browser to: `http://localhost:3001`
+
+3. Use the web interface to:
+   - Analyze the sample.html file
+   - Input any live URL for analysis
+
+## Quick Test
+
+```bash
+# Test everything works
+npm install
+node analyzer.js
+node server.js
 ```
 
 ## Sample Output
@@ -72,6 +109,30 @@ When analyzing the provided sample.html:
 - Web interface with real-time results
 - JSON and console output formats  
 
+## Project Structure
+
+```
+page-analyzer/
+├── src/
+│   ├── index.js              # Main exports
+│   ├── PageAnalyzer.js       # Core analyzer class
+│   ├── models/
+│   │   └── AnalysisResult.js # Result data model
+│   ├── services/
+│   │   ├── HTMLParser.js     # HTML parsing logic
+│   │   ├── FileService.js    # File operations
+│   │   └── URLService.js     # URL operations
+│   └── utils/
+│       ├── LinkCounter.js    # Counting utilities
+│       └── OutputFormatter.js # Output formatting
+├── public/
+│   └── index.html           # Web interface
+├── analyzer.js              # CLI entry point
+├── server.js               # Web server
+├── sample.html             # Test file
+└── README.md               # This file
+```
+
 ## Technical Stack
 
 - **Node.js**: Server-side JavaScript runtime
@@ -79,3 +140,25 @@ When analyzing the provided sample.html:
 - **Cheerio**: Server-side jQuery for HTML parsing
 - **Vanilla JS**: Frontend without additional frameworks
 - **CSS3**: Modern styling with flexbox and grid
+- **Modular Architecture**: Clean separation of concerns
+
+## Testing
+
+### Manual Testing
+```bash
+# Test CLI with sample file
+node analyzer.js
+
+# Test CLI with live URL
+node analyzer.js https://roadgenius.com/campers/australia/
+
+# Test web interface
+node server.js
+# Then visit http://localhost:3001
+```
+
+### Expected Results (sample.html)
+- Exact "Tasmania" matches: 2
+- Contains "Tasmania": 4  
+- Total links: 8
+- Top link texts include "Tasmania", "TASMANIA", "Hobart, Tasmania"
